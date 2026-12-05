@@ -144,10 +144,10 @@ body:has(.portfolio-home) .galaxy-black-hole { display: none; }
   .portfolio-resume { grid-template-columns: minmax(0,1fr) 230px; gap: 32px; }
 }
 @media (max-width: 780px) {
-  .portfolio-hero { grid-template-columns: 1fr; gap: 28px; padding: 34px 0 48px; }
+  .portfolio-hero { grid-template-columns: minmax(0,1fr); gap: 28px; padding: 34px 0 48px; }
   .portfolio-hero h1 { font-size: 64px; }
   .portfolio-bio { max-width: 600px; }
-  .portfolio-hero-card { max-width: 380px; padding: 22px; }
+  .portfolio-hero-card { width: 100%; min-width: 0; padding: 22px; }
   .portfolio-resume { grid-template-columns: 1fr; gap: 36px; margin-top: 44px; }
   .portfolio-sidebar { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
   .portfolio-skills { margin-top: 0; }
