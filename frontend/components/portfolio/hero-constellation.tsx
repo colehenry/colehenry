@@ -136,6 +136,7 @@ export function HeroConstellation() {
     let pointerX = -1;
     let pointerY = -1;
     let pointerVisible = false;
+    let overControl = false;
 
     const setAuthoredPositions = () => {
       objects.forEach((node, index) => {
@@ -324,16 +325,15 @@ export function HeroConstellation() {
     };
 
     const syncCursorMode = () => {
-      document.documentElement.classList.toggle(
-        "galaxy-cursor-active",
-        hoverCapable.matches,
-      );
+      // Keep the native cursor. Planet interactions do not require replacing
+      // it; also clear the legacy mode during hot reload or route changes.
+      document.documentElement.classList.remove("galaxy-cursor-active");
       if (!hoverCapable.matches) clearPointerEffects();
     };
 
     const drawPointerEffects = () => {
       pointerFrame = 0;
-      if (!hoverCapable.matches) {
+      if (!hoverCapable.matches || overControl) {
         clearPointerEffects();
         return;
       }
@@ -408,6 +408,9 @@ export function HeroConstellation() {
     };
 
     const onPointerMove = (event: PointerEvent) => {
+      overControl = event.target instanceof Element && Boolean(
+        event.target.closest('a, button, input, textarea, [role="button"], [contenteditable="true"], [data-slot="dropdown-menu-content"]'),
+      );
       pointerX = event.clientX;
       pointerY = event.clientY;
       if (pointerFrame) return;

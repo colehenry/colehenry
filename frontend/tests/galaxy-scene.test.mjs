@@ -169,11 +169,11 @@ test("black-hole cursor keeps a neutral core and draws its energy from the brand
   assert.match(cursorStyles, /backdrop-filter: blur\(2px\)/);
 });
 
-test("navigation dropdown restores a visible native cursor", () => {
-  assert.match(
-    styles,
-    /html\.galaxy-cursor-active \[data-slot="dropdown-menu-content"\][\s\S]*?cursor: default !important/,
-  );
+test("portfolio keeps the native cursor visible at every breakpoint", () => {
+  const portfolioStyles = readSource("components/portfolio/portfolio.css");
+  assert.doesNotMatch(styles + portfolioStyles, /cursor:\s*none\b/);
+  assert.doesNotMatch(component, /classList\.(?:add|toggle)\(\s*["']galaxy-cursor-active["']/);
+  assert.match(component, /classList\.remove\("galaxy-cursor-active"\)/);
 });
 
 test("responsive and reduced-motion layouts are deliberate", () => {

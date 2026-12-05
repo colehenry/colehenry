@@ -13,42 +13,22 @@ const commandPalette = readSource("components/shell/command-palette-dialog.tsx")
 const styles = readSource("app/globals.css");
 const login = readSource("app/login/page.tsx");
 
-test("homepage identifies the AI software engineer role in both locales", () => {
-  assert.match(resume, /en: "AI Software Engineer/);
-  assert.match(resume, /es: "Ingeniero de software \(IA\)/);
+test("homepage identifies the current role in both locales", () => {
+  assert.match(resume, /en: "Forward Deployed Engineer at HappyRobot"/);
+  assert.match(resume, /es: "Forward Deployed Engineer en HappyRobot"/);
 });
 
-test("homepage hero keeps compact spacing below the mobile navigation", () => {
-  assert.match(
-    homepage,
-    /gap-6 px-4 pt-5 pb-10 sm:gap-10 sm:px-6 sm:pt-32 sm:pb-20/,
-  );
-  assert.match(
-    homepage,
-    /flex-col gap-8 px-4 pb-20 sm:gap-24 sm:px-6 sm:pb-32/,
-  );
-  assert.match(homepage, /grid gap-4 sm:mt-6 sm:gap-6/);
-  assert.match(homepage, /reveal mt-10 hidden font-mono[^"]*sm:block/);
-});
-
-test("projects expose status, engineering proof, and visible destinations", () => {
-  assert.match(homepage, /Formula 1 Analytics Platform/);
-  assert.match(homepage, /76 seasons of race data/);
-  assert.match(homepage, /Visit lapwise\.dev/);
+test("homepage features Lapwise while standalone archived showcases remain available", () => {
+  assert.match(homepage, /As an F1 nerd/);
+  assert.match(homepage, /so I built Lapwise/);
+  assert.match(homepage, /Explore Lapwise/);
   assert.match(homepage, /href="https:\/\/lapwise\.dev"/);
-
-  assert.match(homepage, /Chatbot w\/ Personalized Context/);
-  assert.match(homepage, /all of my personal context/);
-  assert.match(homepage, /href="\/brain\/examples"/);
-  assert.match(homepage, /"Obsidian"/);
-
-  assert.match(homepage, /French Through Spanish Learning App/);
-  assert.match(homepage, /read-only React preview uses live FastAPI data/);
-  assert.match(homepage, /Explore the live app \(read-only\)/);
-  assert.doesNotMatch(homepage, /->/);
+  assert.doesNotMatch(homepage, /<BrainProjectSection|<QuenoseteolvideProjectSection|ShowcaseLazy/);
+  assert.ok(readSource("app/brain/examples/page.tsx"));
+  assert.ok(readSource("app/quenoseteolvide/showcase/page.tsx"));
 });
 
-test("current role includes its updated technology tags", () => {
+test("Interscope experience retains its technology history", () => {
   const currentRole = resume.slice(
     resume.indexOf('en: "AI Software Engineer"'),
     resume.indexOf('en: "Data Engineer"'),
@@ -58,8 +38,8 @@ test("current role includes its updated technology tags", () => {
 });
 
 test("default and social metadata are recruiter-specific", () => {
-  assert.match(layout, /default: "Cole Henry \| AI SWE"/);
-  assert.match(layout, /production AI agents, RAG systems, and data tools/);
+  assert.match(layout, /default: "Cole Henry \| Forward Deployed Engineer"/);
+  assert.match(layout, /Forward Deployed Engineer at HappyRobot/);
   assert.match(layout, /openGraph: \{/);
   assert.match(layout, /twitter: \{/);
   assert.match(layout, /card: "summary"/);

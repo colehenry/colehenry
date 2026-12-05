@@ -17,7 +17,10 @@ export type Bullet = {
 
 export type Experience = {
   company: string;
+  parentCompany?: string;
   role: Localized<string>;
+  logo?: string;
+  website?: string;
   start: string; // "Sep 2025"
   end: string; // "present"
   location?: Localized<string>;
@@ -41,8 +44,12 @@ export type SkillGroup = {
 export const resume = {
   name: "Cole Henry",
   tagline: {
-    en: "AI Software Engineer building production multi-agent LLM systems, data platforms, and internal products used by 180+ weekly users.",
-    es: "Ingeniero de software (IA) centrado en sistemas LLM multiagente y plataformas de datos en producción, usados por más de 180 usuarios semanales.",
+    en: "Forward Deployed Engineer at HappyRobot",
+    es: "Forward Deployed Engineer en HappyRobot",
+  },
+  bio: {
+    en: "I'm drawn to complex problems, unfamiliar domains, and building software that makes them more accessible. I enjoy the process of figuring out what needs to exist as much as I enjoy creating it.",
+    es: "Me atraen los problemas complejos, los ámbitos desconocidos y crear software que los haga más accesibles. Disfruto tanto descubriendo qué hace falta construir como construyéndolo.",
   },
   email: "crhenry81@gmail.com",
   github: "https://github.com/colehenry",
@@ -52,13 +59,33 @@ export const resume = {
 
   experience: [
     {
-      company: "Interscope Records (UMG)",
+      company: "HappyRobot",
+      logo: "/companies/happyrobot.svg",
+      website: "https://www.happyrobot.ai/",
+      role: {
+        en: "Forward Deployed Engineer",
+        es: "Forward Deployed Engineer",
+      },
+      start: "Nov 2026",
+      end: "present",
+      location: {
+        en: "San Francisco, CA",
+        es: "San Francisco, California",
+      },
+      bullets: [],
+      tech: [],
+    },
+    {
+      company: "Interscope Records",
+      parentCompany: "Universal Music Group",
+      logo: "/companies/interscope-mark.png",
+      website: "https://interscope.com/",
       role: {
         en: "AI Software Engineer",
         es: "Ingeniero de software (IA)",
       },
       start: "Sep 2025",
-      end: "present",
+      end: "Nov 2026",
       location: {
         en: "Santa Monica, CA",
         es: "Santa Mónica, California",
@@ -127,7 +154,10 @@ export const resume = {
       tech: ["Vertex AI", "LangGraph", "React", "TypeScript", "FastAPI"],
     },
     {
-      company: "Interscope Records (UMG)",
+      company: "Interscope Records",
+      parentCompany: "Universal Music Group",
+      logo: "/companies/interscope-mark.png",
+      website: "https://interscope.com/",
       role: {
         en: "Data Engineer",
         es: "Ingeniero de datos",
@@ -259,28 +289,16 @@ export const resume = {
 
   skills: [
     {
-      label: { en: "Programming", es: "Programación" },
-      skills: ["Python", "TypeScript", "SQL"],
+      label: { en: "AI systems", es: "Sistemas de IA" },
+      skills: ["LangGraph", "RAG", "Vertex AI", "MCP"],
     },
     {
-      label: { en: "AI / LLM", es: "IA / LLM" },
-      skills: [
-        "LangGraph",
-        "RAG",
-        "Vertex AI",
-        "MCP",
-      ],
+      label: { en: "Product engineering", es: "Ingeniería de producto" },
+      skills: ["Python", "TypeScript", "React", "Next.js", "FastAPI"],
     },
     {
-      label: { en: "Cloud & data", es: "Cloud y datos" },
-      skills: [
-        "GCP",
-        "BigQuery",
-        "React",
-        "Next.js",
-        "FastAPI",
-        "PostgreSQL",
-      ],
+      label: { en: "Data & infrastructure", es: "Datos e infraestructura" },
+      skills: ["SQL", "PostgreSQL", "BigQuery", "GCP"],
     },
   ] satisfies SkillGroup[],
 };
