@@ -8,6 +8,7 @@ import { Header } from "@/components/shell/header";
 import { Providers } from "@/components/providers";
 
 import "./globals.css";
+import "@/components/portfolio/portfolio.css";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -22,25 +23,25 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://colehenry.dev"),
   title: {
-    default: "Cole Henry | AI SWE",
+    default: "Cole Henry | Forward Deployed Engineer",
     template: "%s · colehenry.dev",
   },
   description:
-    "AI software engineer building production AI agents, RAG systems, and data tools with Python, TypeScript, and React.",
+    "Forward Deployed Engineer at HappyRobot. Previously built AI and data products at Interscope Records (UMG). Building F1 analytics and AI at Lapwise.",
   openGraph: {
     type: "website",
     url: "/",
     siteName: "Cole Henry",
-    title: "Cole Henry | AI SWE",
+    title: "Cole Henry | Forward Deployed Engineer",
     description:
-      "Production AI agents, RAG systems, and data tools built with Python, TypeScript, and React.",
+      "Forward Deployed Engineer at HappyRobot. AI and data products, from Interscope Records to F1 analytics at Lapwise.",
     locale: "en_US",
   },
   twitter: {
     card: "summary",
-    title: "Cole Henry | AI SWE",
+    title: "Cole Henry | Forward Deployed Engineer",
     description:
-      "Production AI agents, RAG systems, and data tools built with Python, TypeScript, and React.",
+      "Forward Deployed Engineer at HappyRobot. AI and data products, from Interscope Records to F1 analytics at Lapwise.",
   },
 };
 
@@ -50,7 +51,7 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${jetbrainsMono.variable} bg-background noise flex min-h-svh flex-col antialiased`}
+        className={`${inter.variable} ${jetbrainsMono.variable} bg-background font-sans noise flex min-h-svh flex-col antialiased`}
       >
         <Providers>
           <div className="relative isolate flex min-h-svh flex-col">

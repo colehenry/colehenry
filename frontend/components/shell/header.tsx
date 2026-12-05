@@ -94,7 +94,7 @@ export function Header() {
   );
 
   return (
-    <header className="overscroll-cap-top sticky top-0 z-50 border-b bg-background/80 backdrop-blur-md">
+    <header className={cn("overscroll-cap-top sticky top-0 z-50 border-b bg-background/80 backdrop-blur-md", isHome && "portfolio-header")}>
       <div className="mx-auto flex h-14 w-full max-w-5xl items-center gap-4 px-4 sm:px-6">
         <DropdownMenu
           open={navOpen}
@@ -104,25 +104,33 @@ export function Header() {
           <DropdownMenuTrigger asChild>
             <button
               type="button"
-              className="group flex items-center gap-1 rounded-md py-1 pr-1 font-mono text-sm outline-none transition-colors duration-150 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 data-[state=open]:text-foreground"
+              className={cn("group flex items-center gap-1 rounded-md py-1 pr-1 font-mono text-sm outline-none transition-colors duration-150 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 data-[state=open]:text-foreground", isHome && "portfolio-name")}
               aria-label="Open navigation menu"
               onPointerEnter={(event) => openOnHover(event.pointerType)}
               onPointerLeave={(event) => closeAfterHover(event.pointerType)}
+              onPointerDown={(event) => {
+                // Hover already opened the menu; a mouse click should not
+                // immediately toggle it shut. Keyboard and touch stay native.
+                if (event.pointerType === "mouse" && openedByHover.current && navOpen) {
+                  event.preventDefault();
+                  openedByHover.current = false;
+                }
+              }}
             >
-              <span className="flex items-baseline gap-1">
+              {isHome ? <span>colehenry<span className="text-brand">.dev</span></span> : <span className="flex items-baseline gap-1">
                 <span className="text-brand transition-colors duration-150">
                   ~/
                 </span>
                 <span className="font-medium tracking-tight">colehenry</span>
                 <span className="animate-pulse text-brand">▊</span>
-              </span>
+              </span>}
               <ChevronDown className="size-3.5 text-muted-foreground transition-transform duration-150 group-data-[state=open]:rotate-180" />
             </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent
             align="start"
             sideOffset={8}
-            className="w-64 max-w-[calc(100vw-2rem)] rounded-xl p-1 font-mono shadow-lg"
+            className={cn("w-64 max-w-[calc(100vw-2rem)] rounded-xl p-1 font-mono shadow-lg", isHome && "portfolio-nav")}
             aria-label="Site navigation"
             onPointerEnter={(event) => openOnHover(event.pointerType)}
             onPointerLeave={(event) => closeAfterHover(event.pointerType)}
@@ -246,6 +254,7 @@ export function Header() {
         </DropdownMenu>
 
         <div className="ml-auto flex items-center gap-1.5">
+          {isHome && <nav className="portfolio-header-links" aria-label={nav.home}><a href="#projects">{nav.projects}</a><a href="#resume">{nav.resume}</a></nav>}
           <button
             onClick={openPalette}
             className={cn(

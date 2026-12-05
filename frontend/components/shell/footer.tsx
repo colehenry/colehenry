@@ -18,6 +18,7 @@ const links = [
 export function Footer() {
   const pathname = usePathname();
   if (
+    pathname === "/" ||
     pathname === "/brain" ||
     pathname.startsWith("/brain/") ||
     pathname === "/coding" ||

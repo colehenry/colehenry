@@ -1,157 +1,66 @@
 "use client";
 
-import { Download } from "lucide-react";
 import Image from "next/image";
-
 import { HighlightedText } from "@/components/portfolio/highlighted-text";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { localizeDate, useLocale } from "@/lib/i18n/locale";
 import { ui } from "@/lib/i18n/ui";
-import { resume } from "@/lib/resume";
+import { resume, type Experience } from "@/lib/resume";
+
+function JobRole({ job, showLocation = true }: { job: Experience; showLocation?: boolean }) {
+  const { locale, t } = useLocale();
+  const end = job.end === "present" ? t({ en: "Present", es: "Actualidad" }) : localizeDate(job.end, locale);
+  return (
+    <div className="portfolio-job-role">
+      <h4>{t(job.role)}</h4>
+      <p className="portfolio-job-meta"><span>{localizeDate(job.start, locale)} - {end}</span>{showLocation && job.location ? <span>{t(job.location)}</span> : null}</p>
+      {job.bullets.length > 0 && <ul>{job.bullets.map((bullet) => <li key={bullet.en.text}><HighlightedText value={t(bullet)} /></li>)}</ul>}
+    </div>
+  );
+}
+
+function CompanyHeading({ job }: { job: Experience }) {
+  if (job.parentCompany) {
+    return (
+      <div className="portfolio-company-group">
+        {job.logo && <Image src={job.logo} width={32} height={32} alt="" className="portfolio-employer-mark portfolio-interscope-mark" />}
+        <div>
+          <h3 className="portfolio-company">{job.company}</h3>
+          <p className="portfolio-parent-company">{job.parentCompany}</p>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <h3 className="portfolio-company">{job.logo && <Image src={job.logo} width={28} height={28} alt="" className="portfolio-employer-mark" />}{job.company}</h3>
+  );
+}
 
 export function ResumeSection() {
   const { locale, t } = useLocale();
   const strings = ui[locale].resume;
-  const labels = ui[locale].home;
-
+  const recent = resume.experience.slice(0, 3);
+  const companies = [...new Set(recent.map((job) => job.company))];
   return (
-    <section
-      id="resume"
-      className="scroll-mt-20"
-      style={{ viewTransitionName: "resume" }}
-    >
-      <div className="flex items-center justify-between">
-        <h2 className="section-label">01 / {labels.resumeWord}</h2>
-        <Button variant="outline" size="sm" asChild>
-          <a href={t(resume.pdf)} download>
-            <Download className="size-4" />
-            {strings.downloadPdf}
-          </a>
-        </Button>
+    <section id="resume" className="portfolio-resume" style={{ viewTransitionName: "resume" }}>
+      <div className="portfolio-experience">
+        <div className="portfolio-section-heading"><h2 className="portfolio-section-title">{t({ en: "Experience", es: "Experiencia" })}</h2><a href={t(resume.pdf)} download>{strings.downloadPdf}</a></div>
+        {companies.map((company) => {
+          const jobs = recent.filter((job) => job.company === company);
+          return <article className="portfolio-job" key={company}><CompanyHeading job={jobs[0]} />{jobs.map((job, index) => <JobRole key={`${job.company}-${job.start}`} job={job} showLocation={index === 0} />)}</article>;
+        })}
+        <details className="portfolio-earlier"><summary>{t({ en: "Earlier experience", es: "Experiencia anterior" })}</summary>{resume.experience.slice(3).map((job) => <article key={`${job.company}-${job.start}`} className="portfolio-job"><CompanyHeading job={job} /><JobRole job={job} /></article>)}</details>
       </div>
-
-      <div className="mt-5 grid gap-8 sm:mt-8 sm:gap-12 md:grid-cols-[1fr_260px]">
-        {/* experience timeline */}
-        <div className="relative flex flex-col gap-7 border-l border-brand/25 pl-6 sm:gap-10">
-          {resume.experience.map((job) => (
-            <div key={`${job.company}-${job.start}`} className="relative">
-              <span
-                className="absolute top-1.5 -left-[1.85rem] size-2.5 rounded-full border-2 border-brand bg-background"
-                aria-hidden
-              />
-              <p className="font-mono text-xs text-muted-foreground">
-                {localizeDate(job.start, locale)} -{" "}
-                {localizeDate(job.end, locale)}
-                {job.location ? ` · ${t(job.location)}` : ""}
-              </p>
-              <h3 className="mt-1 font-sans text-lg font-semibold tracking-normal">
-                {t(job.role)}{" "}
-                <span className="font-medium text-muted-foreground">
-                  @ {job.company}
-                </span>
-              </h3>
-              <ul className="mt-2 list-disc space-y-1 pl-4 text-sm leading-relaxed text-muted-foreground marker:text-brand">
-                {job.bullets.map((b) => (
-                  <li key={b.en.text}>
-                    <HighlightedText value={t(b)} />
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {job.tech.map((tech) => (
-                  <Badge
-                    key={tech}
-                    variant="outline"
-                    className="border-brand/25 font-mono text-[11px] font-normal text-muted-foreground"
-                  >
-                    {tech}
-                  </Badge>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* education + skills rail */}
-        <div className="flex flex-col gap-7 sm:gap-10">
-          <div className="rounded-lg border bg-card p-5">
-            <h3 className="font-mono text-xs tracking-[0.15em] text-muted-foreground uppercase">
-              {strings.education}
-            </h3>
-            {resume.education.map((edu) => (
-              <div key={edu.school} className="mt-4">
-                <div className="relative mb-4 aspect-[3/2] overflow-hidden rounded-md border bg-muted">
-                  <Image
-                    src="/old-well.png"
-                    alt="The Old Well at the University of North Carolina at Chapel Hill"
-                    fill
-                    className="object-cover"
-                    sizes="(min-width: 768px) 260px, calc(100vw - 40px)"
-                    priority={false}
-                  />
-                </div>
-                <p className="font-sans text-lg font-semibold leading-tight">
-                  {edu.school}
-                </p>
-                <div className="mt-3 space-y-1.5">
-                  {t(edu.degrees).map((degree) => (
-                    <p key={degree} className="text-sm font-semibold text-foreground">
-                      {degree}
-                    </p>
-                  ))}
-                </div>
-                <p className="mt-2 font-mono text-xs text-muted-foreground">
-                  {edu.start} - {edu.end}
-                </p>
-              </div>
-            ))}
-          </div>
-          <div>
-            <h3 className="font-mono text-xs tracking-[0.15em] text-muted-foreground uppercase">
-              {strings.languages}
-            </h3>
-            <div className="mt-3 grid gap-2">
-              {resume.languages.map((item) => (
-                <div
-                  key={item.language.en}
-                  className="flex items-center justify-between border-b pb-2 text-sm last:border-b-0"
-                >
-                  <span className="font-medium">{t(item.language)}</span>
-                  <span className="font-mono text-xs text-muted-foreground">
-                    {t(item.level)}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div>
-            <h3 className="font-mono text-xs tracking-[0.15em] text-muted-foreground uppercase">
-              {strings.skills}
-            </h3>
-            <div className="mt-3 flex flex-col gap-4">
-              {resume.skills.map((group) => (
-                <div key={group.label.en}>
-                  <p className="text-xs text-muted-foreground">
-                    {t(group.label)}
-                  </p>
-                  <div className="mt-1.5 flex flex-wrap gap-1.5">
-                    {group.skills.map((skill) => (
-                      <Badge
-                        key={skill}
-                        variant="secondary"
-                        className="font-mono text-[11px] font-normal"
-                      >
-                        {skill}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
+      <aside className="portfolio-sidebar">
+        <section id="education" className="portfolio-education-section">
+          <h2 className="portfolio-section-title">{strings.education}</h2>
+          {resume.education.map((edu) => <article className="portfolio-education" key={edu.school}><Image src="/old-well.png" width={600} height={400} sizes="(min-width: 780px) 260px, (min-width: 481px) 45vw, 110px" alt={t({ en: "The Old Well at UNC Chapel Hill", es: "El Old Well de UNC Chapel Hill" })} className="portfolio-well" /><div><h3>{edu.school.replace(" at ", "\nat ")}</h3><div className="portfolio-degrees">{t(edu.degrees).map((degree) => <p key={degree}>{degree}</p>)}</div><p className="portfolio-meta">{edu.start} - {edu.end}</p></div></article>)}
+        </section>
+        <section className="portfolio-skills">
+          <h2 className="portfolio-section-title">{strings.skills}</h2>
+          {resume.skills.map((group) => <div className="portfolio-skill-group" key={group.label.en}><h3>{t(group.label)}</h3><p>{group.skills.join(" · ")}</p></div>)}
+          <dl className="portfolio-languages" aria-label={strings.languages}>{resume.languages.map((language) => <div key={language.language.en}><dt>{t(language.language)}</dt><dd>{t(language.level)}</dd></div>)}</dl>
+        </section>
+      </aside>
     </section>
   );
 }

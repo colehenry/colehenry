@@ -577,19 +577,6 @@
     animation-play-state: running;
   }
 
-  @media
-    (min-width: 1180px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    html.galaxy-cursor-active,
-    html.galaxy-cursor-active * {
-      cursor: none !important;
-    }
-
-    html.galaxy-cursor-active [data-slot="dropdown-menu-content"],
-    html.galaxy-cursor-active [data-slot="dropdown-menu-content"] * {
-      cursor: default !important;
-    }
-  }
-
   @media (min-width: 768px) and (max-width: 1179px) {
     .galaxy-object[data-side="left"] {
       right: auto;
@@ -788,4 +775,28 @@
 }
 [cmdk-item][data-selected="true"] * {
   color: hsl(var(--accent-contrast));
+}
+
+/* Small refinements to the original portfolio, keeping its cards and artwork. */
+@layer components {
+  .employer-logo {
+    height: 28px;
+    width: auto;
+    max-width: 88px;
+    object-fit: contain;
+    filter: brightness(0);
+  }
+  .dark .employer-logo { filter: brightness(0) invert(1); }
+  .galaxy-grid { display: none; }
+  .galaxy-black-hole::before,
+  .galaxy-black-hole::after,
+  .galaxy-black-hole-particle,
+  .galaxy-warp,
+  .galaxy-connectors { display: none; }
+  .galaxy-black-hole-core {
+    inset: 13px;
+    border: 1px solid hsl(var(--accent) / 0.75);
+    background: hsl(var(--accent) / 0.3);
+    box-shadow: inset 0 1px 2px hsl(0 0% 100% / 0.4);
+  }
 }
